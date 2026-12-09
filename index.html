@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#142A3D">
   <meta name="description" content="مریم نظامی، تحلیل‌گر کسب‌وکار و رابط مشتری؛ تحلیل نیازمندی‌ها، طراحی فرایندهای کسب‌وکار و تبدیل نیازها به راهکارهای نرم‌افزاری قابل اجرا.">
   <title>مریم نظامی | تحلیل‌گر کسب‌وکار و رابط مشتری</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --navy:#142A3D; --paper:#F1F4F2; --teal:#438C83;
@@ -15,7 +18,7 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--navy);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.9}
+    body{margin:0;background:var(--paper);color:var(--navy);font-family:"Vazirmatn",sans-serif;font-weight:400;line-height:1.9}
     a{color:inherit;text-decoration:none}
     button{font:inherit}
     .container{width:min(var(--max),calc(100% - 44px));margin:auto}
@@ -34,6 +37,9 @@
     .eyebrow:before{content:"";width:27px;height:1px;background:var(--teal)}
     h1{font-size:clamp(34px,5vw,58px);line-height:1.35;letter-spacing:-1.8px;margin:18px 0 16px}
     h1 span{color:var(--teal)}
+    h1,h2,h3,.brand{font-weight:700}
+    .skill,.experience-tag,.project-role,.contact-link{font-family:"Inter","Vazirmatn",sans-serif}
+    body.en h1,body.en h2,body.en h3,body.en .brand{font-family:"Inter",sans-serif;font-weight:700}
     .hero-copy{font-size:16px;color:#526775;max-width:590px;margin:0 0 28px}
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 21px;font-size:13px;font-weight:700;transition:.2s}
@@ -44,7 +50,7 @@
     .hero-note{margin-top:25px;color:#71818a;font-size:12px}
     .hero-art{position:relative;padding:12px}
     .art-frame{background:#fff;border:1px solid #e2e9e6;border-radius:30px;padding:12px;box-shadow:var(--shadow);transform:rotate(-1deg)}
-    .art-frame svg{display:block;width:100%;height:auto;border-radius:21px}
+    .hero-photo{display:block;width:100%;height:clamp(300px,38vw,440px);object-fit:cover;object-position:center 25%;border-radius:21px}
     .art-caption{position:absolute;bottom:-13px;left:0;background:var(--navy);color:white;border-radius:15px;padding:12px 17px;font-size:11px;box-shadow:0 12px 25px rgba(20,42,61,.18)}
     section{padding:76px 0}
     .section-head{max-width:680px;margin-bottom:34px}
@@ -95,7 +101,7 @@
     .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
     .muted{color:var(--muted)}
     [data-en]{display:none}
-    body.en{font-family:Arial,"Segoe UI",sans-serif;direction:ltr}
+    body.en{font-family:"Inter",sans-serif;direction:ltr}
     body.en [data-fa]{display:none}
     body.en [data-en]{display:initial}
     body.en .nav-links{font-size:13px}
@@ -117,34 +123,15 @@
       .nav-links.open{display:flex}.menu-btn{display:inline-flex}
       .hero{padding:48px 0 55px}.hero-grid,.about-grid{grid-template-columns:1fr}
       .hero-art{max-width:520px;margin:8px auto 0}.hero-copy{font-size:14px}
+      .hero-photo{height:380px;object-position:center 22%}
       section{padding:57px 0}.cards,.workflow{grid-template-columns:1fr}
       .card{min-height:0}.step{min-height:0}
       .experience-card{grid-template-columns:1fr}.experience-tag{justify-self:start}
       .project{grid-template-columns:48px 1fr;padding:18px;gap:13px}.project-number{width:43px;height:43px}
       .contact-box{padding:23px}.contact-links{grid-template-columns:1fr}
       .art-caption{left:4px;bottom:-10px}
+      .hero-photo{height:320px;object-position:center 20%}
     }
-    .hero-photo {
-  display: block;
-  width: 100%;
-  height: clamp(280px, 38vw, 430px);
-  object-fit: cover;
-  object-position: center 25%;
-  border-radius: 22px;
-}
-
-@media (max-width: 1024px) {
-  .hero-photo {
-    height: 360px;
-  }
-}
-
-@media (max-width: 600px) {
-  .hero-photo {
-    height: 320px;
-    object-position: center 20%;
-  }
-}
   </style>
 </head>
 <body>
@@ -185,15 +172,11 @@
       </div>
       <div class="hero-art" aria-label="تصویر مفهومی تبدیل ایده به راهکار">
         <div class="art-frame">
-          <!-- تصویرسازی برداری داخلی؛ برای نمایش سایت به فایل تصویر جداگانه نیاز ندارد. -->
-
-        <img
-          src="./d1c918b8-91f4-4719-b449-727f990b0615.png"
-          alt="https://nezamimary.github.io/"
-          class="hero-photo"
-        />
-
-          
+          <img
+            src="./d1c918b8-91f4-4719-b449-727f990b0615.png"
+            alt="Maryam Nezami"
+            class="hero-photo"
+          />
         </div>
         <div class="art-caption"><span data-fa>از ایده‌های پراکنده تا راهکار ساختاریافته</span><span data-en>From ideas to structured solutions</span></div>
       </div>
