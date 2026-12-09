@@ -2,855 +2,1389 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="وب‌سایت شخصی مریم نظامی؛ تحلیل کسب‌وکار، طراحی فرایند و راهکارهای نرم‌افزاری">
-<title>مریم نظامی | تحلیلگر کسب‌وکار و طراح راهکار</title>
-
-<style>
-:root {
-  /* Modern Ocean Color Palette */
-  --ocean-navy: #142A3D;
-  --mist-white: #F1F4F2;
-  --sea-green: #438C83;
-  --sage-green: #A9C3BD;
-  --smoky-blue: #718596;
-
-  /* Existing website color names */
-  --navy: var(--ocean-navy);
-  --cream: var(--mist-white);
-  --teal: var(--sea-green);
-  --muted: var(--smoky-blue);
-
-  /* Additional colors */
-  --white: #FFFFFF;
-  --border-color: rgba(113, 133, 150, 0.22);
-  --soft-green: rgba(169, 195, 189, 0.22);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: var(--cream);
-  color: var(--navy);
-  line-height: 1.9;
-}
-
-a { color: inherit; text-decoration: none; }
-
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
-}
-
-header {
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-  background: rgba(248,247,243,.94);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  backdrop-filter: blur(12px);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo {
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: -.5px;
-}
-
-.logo span { color: var(--teal); }
-
-.nav-links {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  font-size: 13px;
-}
-
-.nav-links a:hover { color: var(--teal); }
-
-.lang {
-  border: 1px solid var(--navy);
-  border-radius: 30px;
-  padding: 5px 16px;
-  background: transparent;
-  color: var(--navy);
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.hero {
-  min-height: 650px;
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 50px;
-  padding: 85px 0;
-}
-
-.eyebrow {
-  color: var(--teal);
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: clamp(38px, 5vw, 65px);
-  line-height: 1.5;
-  margin: 20px 0;
-  letter-spacing: -2px;
-}
-
-h1 span { color: var(--teal); }
-
-.hero p {
-  color: #687383;
-  max-width: 560px;
-  font-size: 16px;
-  margin-bottom: 30px;
-}
-
-.actions {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 25px;
-  border-radius: 5px;
-  font-size: 14px;
-  transition: .25s;
-}
-
-.primary {
-  background: var(--navy);
-  color: white;
-}
-
-.primary:hover {
-  background: var(--teal);
-  transform: translateY(-3px);
-}
-
-.secondary {
-  border: 1px solid #c9cdd1;
-}
-
-.secondary:hover { border-color: var(--teal); }
-
-.visual {
-  min-height: 360px;
-  border-radius: 48% 48% 8px 8px;
-  background:
-    radial-gradient(circle at 50% 40%, #d7efeb 0 12%, transparent 13%),
-    radial-gradient(circle at 50% 40%, transparent 0 27%, #a9d8d1 27.5% 28%, transparent 28.5%),
-    radial-gradient(circle at 50% 40%, transparent 0 43%, #c4d9d4 43.5% 44%, transparent 44.5%),
-    linear-gradient(145deg,#e8eee8,#dce9e5);
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.visual::before, .visual::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(23,36,59,.18);
-  width: 75px;
-  height: 75px;
-  transform: rotate(45deg);
-}
-
-.visual::after {
-  width: 145px;
-  height: 145px;
-}
-
-.visual-center {
-  width: 95px;
-  height: 95px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-  z-index: 1;
-  box-shadow: 0 15px 40px #17243b30;
-}
-
-.float {
-  position: absolute;
-  background: white;
-  border: 1px solid #e8eeea;
-  padding: 10px 15px;
-  border-radius: 8px;
-  font-size: 12px;
-  box-shadow: 0 10px 25px #17243b10;
-}
-
-.f1 { top: 17%; right: 3%; }
-.f2 { bottom: 20%; left: 2%; }
-.f3 { bottom: 9%; right: 15%; }
-
-section { padding: 85px 0; }
-
-.section-heading {
-  margin-bottom: 40px;
-}
-
-.section-heading small {
-  color: var(--teal);
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.section-heading h2 {
-  font-size: 32px;
-  margin-top: 8px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  margin-top: 8px;
-  max-width: 600px;
-  font-size: 14px;
-}
-
-.about {
-  background: white;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  align-items: center;
-}
-
-.about-text p {
-  color: #687383;
-  margin: 15px 0;
-  font-size: 14px;
-}
-
-.note {
-  border-right: 3px solid var(--teal);
-  padding: 15px 20px;
-  background: var(--cream);
-  margin-top: 25px;
-  font-size: 14px;
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.skill {
-  background: var(--cream);
-  padding: 22px 17px;
-  border-radius: 8px;
-  font-size: 14px;
-  border: 1px solid var(--line);
-}
-
-.skill span {
-  color: var(--teal);
-  display: block;
-  font-size: 22px;
-  margin-bottom: 8px;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.service {
-  padding: 27px 23px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: white;
-  transition: .25s;
-}
-
-.service:hover {
-  transform: translateY(-5px);
-  border-color: var(--teal);
-}
-
-.service .symbol {
-  font-size: 26px;
-  color: var(--teal);
-}
-
-.service h3 {
-  font-size: 17px;
-  margin: 12px 0 8px;
-}
-
-.service p {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.workflow {
-  background: var(--navy);
-  color: white;
-}
-
-.workflow .section-heading p { color: #b7c1ce; }
-
-.workflow .section-heading small { color: #78c9c1; }
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px 22px;
-}
-
-.step {
-  border-top: 1px solid #ffffff35;
-  padding-top: 20px;
-}
-
-.number {
-  font-size: 32px;
-  color: #78c9c1;
-  font-weight: bold;
-}
-
-.step h3 {
-  font-size: 17px;
-  margin: 8px 0;
-}
-
-.step p {
-  font-size: 13px;
-  color: #b7c1ce;
-}
-
-.experience {
-  background: white;
-}
-
-.experience-card {
-  padding: 30px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  max-width: 800px;
-}
-
-.experience-card h3 { font-size: 20px; }
-
-.experience-card p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 12px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 20px;
-}
-
-.tag {
-  background: #e8f3f0;
-  color: #277e79;
-  padding: 5px 13px;
-  border-radius: 30px;
-  font-size: 12px;
-}
-
-.contact {
-  text-align: center;
-}
-
-  
-.contact-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 35px auto 10px;
-}
-
-.contact-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 112px;
-  min-height: 112px;
-  padding: 18px 12px;
-  border: 1px solid rgba(31, 174, 166, 0.22);
-  border-radius: 18px;
-  background: #ffffff;
-  color: var(--navy);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: all 0.25s ease;
-}
-
-.contact-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: #e8f5f3;
-  color: #168f89;
-  font-size: 25px;
-  font-weight: 700;
-}
-
-.contact-link:hover {
-  transform: translateY(-5px);
-  border-color: #168f89;
-  box-shadow: 0 12px 25px rgba(22, 143, 137, 0.12);
-}
-
-.contact-link:hover .contact-icon {
-  background: #168f89;
-  color: #ffffff;
-}
-
-
-.contact p {
-  color: var(--muted);
-  margin: 15px auto 25px;
-  max-width: 560px;
-  font-size: 14px;
-}
-
-footer {
-  padding: 25px 0;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-@media(max-width: 760px) {
-  .nav-links { display: none; }
-  .hero { grid-template-columns: 1fr; padding: 60px 0; }
-  .visual { min-height: 290px; }
-  .about-grid { grid-template-columns: 1fr; gap: 30px; }
-  .services-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; }
-  section { padding: 60px 0; }
-}
-
-@media(max-width: 430px) {
-  .steps { grid-template-columns: 1fr; }
-  .skills { grid-template-columns: 1fr 1fr; }
-  h1 { font-size: 38px; }
-}
-
-[dir="ltr"] .note { border-right: 0; border-left: 3px solid var(--teal); }
-[dir="ltr"] .logo { letter-spacing: 1px; }
-
-
-/* Contact Section */
-.contact {
-  background: var(--mist-white);
-  padding: 100px 0;
-  text-align: center;
-}
-
-.contact p {
-  max-width: 680px;
-  margin: 20px auto 0;
-  color: var(--smoky-blue);
-  line-height: 2;
-}
-
-.contact-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin: 40px auto 10px;
-}
-
-.contact-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  width: 116px;
-  min-height: 116px;
-  padding: 18px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  background: #FFFFFF;
-  color: var(--ocean-navy);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: all 0.25s ease;
-}
-
-.contact-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: var(--soft-green);
-  color: var(--sea-green);
-  font-size: 25px;
-  font-weight: 700;
-  transition: all 0.25s ease;
-}
-
-.linkedin-icon {
-  font-family: Arial, sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.eitaa-icon {
-  font-family: Arial, sans-serif;
-  font-size: 25px;
-  font-weight: 800;
-}
-
-.bale-icon {
-  font-size: 25px;
-}
-
-.telegram-icon {
-  font-size: 23px;
-  transform: rotate(-15deg);
-}
-
-.contact-link:hover {
-  transform: translateY(-6px);
-  border-color: var(--sea-green);
-  box-shadow: 0 12px 28px rgba(20, 42, 61, 0.09);
-}
-
-.contact-link:hover .contact-icon {
-  background: var(--sea-green);
-  color: #FFFFFF;
-}
-
-@media (max-width: 600px) {
-  .contact {
-    padding: 70px 0;
-  }
-
-  .contact-links {
-    gap: 12px;
-  }
-
-  .contact-link {
-    width: 100px;
-    min-height: 105px;
-    padding: 14px 8px;
-  }
-}
-
-  
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="وب‌سایت شخصی مریم نظامی؛ تحلیل کسب‌وکار، طراحی فرایند و راهکارهای نرم‌افزاری">
+
+  <meta name="theme-color" content="#142A3D">
+
+  <title>مریم نظامی | تحلیلگر کسب‌وکار و طراح راهکار</title>
+
+  <style>
+    /* =========================
+       MODERN OCEAN COLOR PALETTE
+    ========================== */
+
+    :root {
+      --ocean-navy: #142A3D;
+      --mist-white: #F1F4F2;
+      --sea-green: #438C83;
+      --sage-green: #A9C3BD;
+      --smoky-blue: #718596;
+
+      --white: #FFFFFF;
+      --line: rgba(113, 133, 150, 0.22);
+      --soft-green: rgba(169, 195, 189, 0.22);
+
+      /* Main website colors */
+      --navy: var(--ocean-navy);
+      --cream: var(--mist-white);
+      --teal: var(--sea-green);
+      --muted: var(--smoky-blue);
+    }
+
+    /* =========================
+       GENERAL
+    ========================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--mist-white);
+      color: var(--ocean-navy);
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* =========================
+       HEADER
+    ========================== */
+
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(241, 244, 242, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--sea-green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 23px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sea-green);
+    }
+
+    .lang {
+      border: 1px solid var(--ocean-navy);
+      border-radius: 30px;
+      padding: 5px 16px;
+      background: transparent;
+      color: var(--ocean-navy);
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    .lang:hover {
+      background: var(--ocean-navy);
+      color: var(--white);
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 50px;
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: var(--sea-green);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 65px);
+      line-height: 1.5;
+      margin: 20px 0;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: var(--sea-green);
+    }
+
+    .hero p {
+      color: var(--smoky-blue);
+      max-width: 560px;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 7px;
+      font-size: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .primary {
+      background: var(--ocean-navy);
+      color: var(--white);
+    }
+
+    .primary:hover {
+      background: var(--sea-green);
+      transform: translateY(-3px);
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      color: var(--ocean-navy);
+    }
+
+    .secondary:hover {
+      border-color: var(--sea-green);
+      color: var(--sea-green);
+    }
+
+    .visual {
+      min-height: 360px;
+      border-radius: 48% 48% 8px 8px;
+      background:
+        radial-gradient(circle at 50% 40%, #A9C3BD 0 12%, transparent 13%),
+        radial-gradient(circle at 50% 40%, transparent 0 27%, #438C83 27.5% 28%, transparent 28.5%),
+        radial-gradient(circle at 50% 40%, transparent 0 43%, #A9C3BD 43.5% 44%, transparent 44.5%),
+        linear-gradient(145deg, #F1F4F2, #DCE9E5);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual::before,
+    .visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(20, 42, 61, 0.18);
+      width: 75px;
+      height: 75px;
+      transform: rotate(45deg);
+    }
+
+    .visual::after {
+      width: 145px;
+      height: 145px;
+    }
+
+    .visual-center {
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      background: var(--ocean-navy);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      z-index: 1;
+      box-shadow: 0 15px 40px rgba(20, 42, 61, 0.18);
+    }
+
+    .float {
+      position: absolute;
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(20, 42, 61, 0.08);
+    }
+
+    .f1 {
+      top: 17%;
+      right: 3%;
+    }
+
+    .f2 {
+      bottom: 20%;
+      left: 2%;
+    }
+
+    .f3 {
+      bottom: 9%;
+      right: 15%;
+    }
+
+    /* =========================
+       GENERAL SECTIONS
+    ========================== */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 40px;
+    }
+
+    .section-heading small {
+      color: var(--sea-green);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      color: var(--smoky-blue);
+      margin-top: 8px;
+      max-width: 600px;
+      font-size: 14px;
+    }
+
+    /* =========================
+       ABOUT
+    ========================== */
+
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--smoky-blue);
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    .note {
+      border-right: 3px solid var(--sea-green);
+      padding: 15px 20px;
+      background: var(--mist-white);
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .skill {
+      background: var(--mist-white);
+      padding: 22px 17px;
+      border-radius: 8px;
+      font-size: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .skill span {
+      color: var(--sea-green);
+      display: block;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       SERVICES
+    ========================== */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service {
+      padding: 27px 23px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      transition: all 0.25s ease;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: var(--sea-green);
+      box-shadow: 0 12px 25px rgba(20, 42, 61, 0.06);
+    }
+
+    .service .symbol {
+      font-size: 26px;
+      color: var(--sea-green);
+    }
+
+    .service h3 {
+      font-size: 17px;
+      margin: 12px 0 8px;
+    }
+
+    .service p {
+      font-size: 13px;
+      color: var(--smoky-blue);
+    }
+
+    /* =========================
+       WORKFLOW
+    ========================== */
+
+    .workflow {
+      background: var(--ocean-navy);
+      color: var(--white);
+    }
+
+    .workflow .section-heading p {
+      color: #C3CED5;
+    }
+
+    .workflow .section-heading small {
+      color: var(--sage-green);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px 22px;
+    }
+
+    .step {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 20px;
+    }
+
+    .number {
+      font-size: 32px;
+      color: var(--sage-green);
+      font-weight: bold;
+    }
+
+    .step h3 {
+      font-size: 17px;
+      margin: 8px 0;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: #C3CED5;
+    }
+
+    /* =========================
+       EXPERIENCE
+    ========================== */
+
+    .experience {
+      background: var(--white);
+    }
+
+    .experience-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-width: 800px;
+    }
+
+    .experience-card h3 {
+      font-size: 20px;
+    }
+
+    .experience-card p {
+      color: var(--smoky-blue);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      background: var(--soft-green);
+      color: var(--ocean-navy);
+      padding: 5px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+    }
+
+    /* =========================
+       CONTACT
+    ========================== */
+
+    .contact {
+      background: var(--mist-white);
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .contact .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      max-width: 680px;
+      margin: 20px auto 0;
+      color: var(--smoky-blue);
+      line-height: 2;
+      font-size: 14px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 40px auto 10px;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: 116px;
+      min-height: 116px;
+      padding: 18px 12px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+      color: var(--ocean-navy);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .contact-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--soft-green);
+      color: var(--sea-green);
+      transition: all 0.25s ease;
+    }
+
+    .contact-icon svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-icon .filled {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-6px);
+      border-color: var(--sea-green);
+      box-shadow: 0 12px 28px rgba(20, 42, 61, 0.09);
+    }
+
+    .contact-link:hover .contact-icon {
+      background: var(--sea-green);
+      color: var(--white);
+    }
+
+    .linkedin-mark {
+      font-family: Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .eitaa-mark {
+      font-family: Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .bale-mark {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--smoky-blue);
+      font-size: 12px;
+      background: var(--mist-white);
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .hero {
+        gap: 30px;
+      }
+
+      .about-grid {
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 0;
+      }
+
+      .visual {
+        min-height: 290px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .contact {
+        padding: 70px 0;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .skills {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      .contact-links {
+        gap: 12px;
+      }
+
+      .contact-link {
+        width: 100px;
+        min-height: 105px;
+        padding: 14px 8px;
+      }
+    }
+
+    /* English layout adjustments */
+
+    [dir="ltr"] .note {
+      border-right: 0;
+      border-left: 3px solid var(--sea-green);
+    }
+
+    [dir="ltr"] .logo {
+      letter-spacing: 1px;
+    }
+
+    /* Reduced motion accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a class="logo" href="#home">MARYAM <span>NEZAMI.</span></a>
-    <nav class="nav-links">
-      <a href="#about" data-fa="درباره من" data-en="About">درباره من</a>
-      <a href="#services" data-fa="خدمات" data-en="Services">خدمات</a>
-      <a href="#process" data-fa="چرخه کاری" data-en="My Process">چرخه کاری</a>
-      <a href="#experience" data-fa="تجربه" data-en="Experience">تجربه</a>
-      <a href="#contact" data-fa="تماس" data-en="Contact">تماس</a>
-    </nav>
-    <button class="lang" id="language" onclick="toggleLanguage()">EN</button>
-  </div>
-</header>
+  <!-- HEADER -->
 
-<main>
-<section class="container hero" id="home">
-  <div>
-    <div class="eyebrow" data-fa="تحلیل • طراحی • راهکار" data-en="ANALYSIS • DESIGN • SOLUTIONS">تحلیل • طراحی • راهکار</div>
-    <h1 data-fa="از مسئله تا <span>راهکار.</span>" data-en="From Problems to <span>Solutions.</span>">از مسئله تا <span>راهکار.</span></h1>
-    <p data-fa="من مریم نظامی هستم؛ تحلیلگر کسب‌وکار و طراح راهکارهای نرم‌افزاری. کمک می‌کنم نیازهای پیچیده سازمان‌ها به فرایندها و سیستم‌های قابل اجرا تبدیل شوند." data-en="I am Maryam Nezami, a Business Analyst and Solution Designer. I help transform complex organizational needs into practical processes and software solutions.">
-      من مریم نظامی هستم؛ تحلیلگر کسب‌وکار و طراح راهکارهای نرم‌افزاری. کمک می‌کنم نیازهای پیچیده سازمان‌ها به فرایندها و سیستم‌های قابل اجرا تبدیل شوند.
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="#services" data-fa="آشنایی با خدمات" data-en="Explore Services">آشنایی با خدمات</a>
-      <a class="btn secondary" href="#process" data-fa="چرخه کاری من" data-en="My Process">چرخه کاری من</a>
+  <header>
+    <div class="container nav">
+
+      <a class="logo" href="#home">
+        MARYAM <span>NEZAMI.</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about" data-fa="درباره من" data-en="About">درباره من</a>
+        <a href="#services" data-fa="خدمات" data-en="Services">خدمات</a>
+        <a href="#process" data-fa="چرخه کاری" data-en="My Process">چرخه کاری</a>
+        <a href="#experience" data-fa="تجربه" data-en="Experience">تجربه</a>
+        <a href="#contact" data-fa="تماس" data-en="Contact">تماس</a>
+      </nav>
+
+      <button class="lang" id="language" onclick="toggleLanguage()">
+        EN
+      </button>
+
     </div>
-  </div>
+  </header>
 
-  <div class="visual" aria-label="Abstract process design">
-    <div class="visual-center">M</div>
-    <div class="float f1" data-fa="تحلیل نیازمندی" data-en="Requirements">تحلیل نیازمندی</div>
-    <div class="float f2" data-fa="طراحی فرایند" data-en="Process Design">طراحی فرایند</div>
-    <div class="float f3" data-fa="راهکار نهایی" data-en="Solution">راهکار نهایی</div>
-  </div>
-</section>
+  <main>
 
-<section class="about" id="about">
-  <div class="container about-grid">
-    <div class="about-text">
-      <div class="section-heading">
-        <small data-fa="درباره من" data-en="ABOUT ME">درباره من</small>
-        <h2 data-fa="نگاه من به حل مسئله" data-en="My Approach to Problem Solving">نگاه من به حل مسئله</h2>
+    <!-- HERO -->
+
+    <section class="container hero" id="home">
+
+      <div>
+
+        <div
+          class="eyebrow"
+          data-fa="تحلیل • طراحی • راهکار"
+          data-en="ANALYSIS • DESIGN • SOLUTIONS">
+          تحلیل • طراحی • راهکار
+        </div>
+
+        <h1
+          data-fa="از مسئله تا <span>راهکار.</span>"
+          data-en="From Problems to <span>Solutions.</span>">
+          از مسئله تا <span>راهکار.</span>
+        </h1>
+
+        <p
+          data-fa="من مریم نظامی هستم؛ تحلیلگر کسب‌وکار و طراح راهکارهای نرم‌افزاری. کمک می‌کنم نیازهای پیچیده سازمان‌ها به فرایندها و سیستم‌های قابل اجرا تبدیل شوند."
+          data-en="I am Maryam Nezami, a Business Analyst and Solution Designer. I help transform complex organizational needs into practical processes and software solutions.">
+          من مریم نظامی هستم؛ تحلیلگر کسب‌وکار و طراح راهکارهای نرم‌افزاری. کمک می‌کنم نیازهای پیچیده سازمان‌ها به فرایندها و سیستم‌های قابل اجرا تبدیل شوند.
+        </p>
+
+        <div class="actions">
+
+          <a
+            class="btn primary"
+            href="#services"
+            data-fa="آشنایی با خدمات"
+            data-en="Explore Services">
+            آشنایی با خدمات
+          </a>
+
+          <a
+            class="btn secondary"
+            href="#process"
+            data-fa="چرخه کاری من"
+            data-en="My Process">
+            چرخه کاری من
+          </a>
+
+        </div>
+
       </div>
-      <p data-fa="در پروژه‌های نرم‌افزاری، نقطه شروع برای من شناخت دقیق مسئله و نیاز واقعی مشتری است. تلاش می‌کنم میان انتظارات کارفرما، فرایندهای سازمانی و توانمندی‌های تیم فنی ارتباطی شفاف ایجاد کنم." data-en="In software projects, my starting point is understanding the real problem and the client's needs. I work to create a clear connection between client expectations, organizational processes, and the technical team's capabilities.">
-        در پروژه‌های نرم‌افزاری، نقطه شروع برای من شناخت دقیق مسئله و نیاز واقعی مشتری است. تلاش می‌کنم میان انتظارات کارفرما، فرایندهای سازمانی و توانمندی‌های تیم فنی ارتباطی شفاف ایجاد کنم.
-      </p>
-      <p data-fa="نقش من از گفت‌وگوی اولیه و تحلیل نیازمندی‌ها آغاز می‌شود و تا طراحی فرایند، هماهنگی با تیم توسعه، تست و ارزیابی و تحویل نهایی راهکار ادامه پیدا می‌کند." data-en="My role begins with initial discussions and requirements analysis, and continues through process design, development coordination, testing, evaluation, and final solution delivery.">
-        نقش من از گفت‌وگوی اولیه و تحلیل نیازمندی‌ها آغاز می‌شود و تا طراحی فرایند، هماهنگی با تیم توسعه، تست و ارزیابی و تحویل نهایی راهکار ادامه پیدا می‌کند.
-      </p>
-      <div class="note" data-fa="باور دارم یک راهکار نرم‌افزاری موفق، پیش از آنکه نوشته شود، باید درست فهمیده و طراحی شود." data-en="I believe a successful software solution must first be properly understood and designed before it is built.">
-        باور دارم یک راهکار نرم‌افزاری موفق، پیش از آنکه نوشته شود، باید درست فهمیده و طراحی شود.
+
+      <div class="visual" aria-label="Abstract process design">
+
+        <div class="visual-center">M</div>
+
+        <div
+          class="float f1"
+          data-fa="تحلیل نیازمندی"
+          data-en="Requirements">
+          تحلیل نیازمندی
+        </div>
+
+        <div
+          class="float f2"
+          data-fa="طراحی فرایند"
+          data-en="Process Design">
+          طراحی فرایند
+        </div>
+
+        <div
+          class="float f3"
+          data-fa="راهکار نهایی"
+          data-en="Solution">
+          راهکار نهایی
+        </div>
+
       </div>
-    </div>
 
-    <div class="skills">
-      <div class="skill"><span>◇</span><strong>BPMN</strong><br><small data-fa="مدل‌سازی فرایندها" data-en="Process Modeling">مدل‌سازی فرایندها</small></div>
-      <div class="skill"><span>◎</span><strong>BPMS</strong><br><small data-fa="مدیریت فرایندهای کسب‌وکار" data-en="Business Process Management">مدیریت فرایندهای کسب‌وکار</small></div>
-      <div class="skill"><span>⌘</span><strong data-fa="تحلیل نیازمندی" data-en="Requirements Analysis">تحلیل نیازمندی</strong></div>
-      <div class="skill"><span>↗</span><strong data-fa="طراحی راهکار" data-en="Solution Design">طراحی راهکار</strong></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="services">
-  <div class="container">
-    <div class="section-heading">
-      <small data-fa="حوزه‌های تخصصی" data-en="WHAT I DO">حوزه‌های تخصصی</small>
-      <h2 data-fa="خدمات و توانمندی‌ها" data-en="Services & Expertise">خدمات و توانمندی‌ها</h2>
-      <p data-fa="از شناخت نیاز تا طراحی راهکار و همراهی در مسیر پیاده‌سازی." data-en="From understanding needs to solution design and implementation support.">از شناخت نیاز تا طراحی راهکار و همراهی در مسیر پیاده‌سازی.</p>
-    </div>
+    <!-- ABOUT -->
 
-    <div class="services-grid">
-      <article class="service">
-        <div class="symbol">⌕</div>
-        <h3 data-fa="تحلیل کسب‌وکار" data-en="Business Analysis">تحلیل کسب‌وکار</h3>
-        <p data-fa="شناخت مسئله، نیازسنجی و تبدیل انتظارات مشتری به نیازمندی‌های دقیق و قابل اجرا." data-en="Understanding problems, gathering requirements, and translating client expectations into actionable specifications.">شناخت مسئله، نیازسنجی و تبدیل انتظارات مشتری به نیازمندی‌های دقیق و قابل اجرا.</p>
-      </article>
-      <article class="service">
-        <div class="symbol">◇</div>
-        <h3 data-fa="طراحی فرایندهای سازمانی" data-en="Business Process Design">طراحی فرایندهای سازمانی</h3>
-        <p data-fa="تحلیل گردش کار و مدل‌سازی فرایندها با رویکرد BPMN و BPMS." data-en="Analyzing workflows and modeling business processes using BPMN and BPMS.">تحلیل گردش کار و مدل‌سازی فرایندها با رویکرد BPMN و BPMS.</p>
-      </article>
-      <article class="service">
-        <div class="symbol">⌘</div>
-        <h3 data-fa="طراحی راهکار نرم‌افزاری" data-en="Software Solution Design">طراحی راهکار نرم‌افزاری</h3>
-        <p data-fa="طراحی ساختار و منطق عملکرد سیستم متناسب با نیازهای واقعی سازمان." data-en="Designing system structures and functional logic based on real organizational needs.">طراحی ساختار و منطق عملکرد سیستم متناسب با نیازهای واقعی سازمان.</p>
-      </article>
-      <article class="service">
-        <div class="symbol">↔</div>
-        <h3 data-fa="هماهنگی تیم توسعه" data-en="Development Coordination">هماهنگی تیم توسعه</h3>
-        <p data-fa="انتقال تحلیل‌ها و طراحی‌ها به تیم فنی و پیگیری روند پیاده‌سازی." data-en="Communicating analysis and designs to technical teams and coordinating implementation.">انتقال تحلیل‌ها و طراحی‌ها به تیم فنی و پیگیری روند پیاده‌سازی.</p>
-      </article>
-      <article class="service">
-        <div class="symbol">✓</div>
-        <h3 data-fa="تست و ارزیابی سیستم" data-en="System Testing & Evaluation">تست و ارزیابی سیستم</h3>
-        <p data-fa="بررسی خروجی نرم‌افزار و کنترل انطباق عملکرد با نیازمندی‌های تعریف‌شده." data-en="Reviewing software outputs and validating them against defined requirements.">بررسی خروجی نرم‌افزار و کنترل انطباق عملکرد با نیازمندی‌های تعریف‌شده.</p>
-      </article>
-      <article class="service">
-        <div class="symbol">▤</div>
-        <h3 data-fa="فرایندساز و گزارش‌ساز" data-en="Process & Report Builder">فرایندساز و گزارش‌ساز</h3>
-        <p data-fa="کار با ابزارهای فرایندساز و گزارش‌ساز در بستر سیستم‌های BPMS." data-en="Working with process and report builder tools within BPMS platforms.">کار با ابزارهای فرایندساز و گزارش‌ساز در بستر سیستم‌های BPMS.</p>
-      </article>
-    </div>
-  </div>
-</section>
+    <section class="about" id="about">
 
-<section class="workflow" id="process">
-  <div class="container">
-    <div class="section-heading">
-      <small data-fa="روش همکاری" data-en="HOW I WORK">روش همکاری</small>
-      <h2 data-fa="چرخه کاری من" data-en="My Workflow">چرخه کاری من</h2>
-      <p data-fa="از اولین گفت‌وگو تا آخرین مرحله تحویل، همراه پروژه هستم." data-en="From the first conversation to final delivery, I stay involved throughout the project.">از اولین گفت‌وگو تا آخرین مرحله تحویل، همراه پروژه هستم.</p>
-    </div>
+      <div class="container about-grid">
 
-    <div class="steps">
-      <article class="step">
-        <div class="number">01</div>
-        <h3 data-fa="ارتباط با مشتری و شناخت مسئله" data-en="Client Communication & Discovery">ارتباط با مشتری و شناخت مسئله</h3>
-        <p data-fa="شنیدن دغدغه‌ها، شناخت چالش‌ها و درک انتظارات کارفرما." data-en="Listening to concerns, identifying challenges, and understanding client expectations.">شنیدن دغدغه‌ها، شناخت چالش‌ها و درک انتظارات کارفرما.</p>
-      </article>
-      <article class="step">
-        <div class="number">02</div>
-        <h3 data-fa="تحلیل نیازمندی‌ها" data-en="Requirements Analysis">تحلیل نیازمندی‌ها</h3>
-        <p data-fa="تبدیل خواسته‌ها و نیازهای مشتری به نیازمندی‌های دقیق و قابل اجرا." data-en="Translating client needs into clear and actionable requirements.">تبدیل خواسته‌ها و نیازهای مشتری به نیازمندی‌های دقیق و قابل اجرا.</p>
-      </article>
-      <article class="step">
-        <div class="number">03</div>
-        <h3 data-fa="طراحی فرایند و سیستم" data-en="Process & System Design">طراحی فرایند و سیستم</h3>
-        <p data-fa="طراحی گردش کار، ساختار سامانه و منطق عملکرد با رویکرد تحلیل فرایند و BPMN." data-en="Designing workflows, system structures, and functional logic using process analysis and BPMN.">طراحی گردش کار، ساختار سامانه و منطق عملکرد با رویکرد تحلیل فرایند و BPMN.</p>
-      </article>
-      <article class="step">
-        <div class="number">04</div>
-        <h3 data-fa="هماهنگی با تیم فنی" data-en="Technical Team Coordination">هماهنگی با تیم فنی</h3>
-        <p data-fa="انتقال دقیق تحلیل‌ها و طراحی‌ها به تیم توسعه برای پیاده‌سازی راهکار." data-en="Communicating analysis and designs to the development team for implementation.">انتقال دقیق تحلیل‌ها و طراحی‌ها به تیم توسعه برای پیاده‌سازی راهکار.</p>
-      </article>
-      <article class="step">
-        <div class="number">05</div>
-        <h3 data-fa="تست و ارزیابی" data-en="Testing & Evaluation">تست و ارزیابی</h3>
-        <p data-fa="بررسی خروجی نرم‌افزار، کنترل انطباق با نیازمندی‌ها و پیگیری رفع مغایرت‌ها." data-en="Reviewing software outputs, validating requirements, and following up on discrepancies.">بررسی خروجی نرم‌افزار، کنترل انطباق با نیازمندی‌ها و پیگیری رفع مغایرت‌ها.</p>
-      </article>
-      <article class="step">
-        <div class="number">06</div>
-        <h3 data-fa="تحویل نهایی به مشتری" data-en="Final Delivery">تحویل نهایی به مشتری</h3>
-        <p data-fa="بررسی نهایی عملکرد سیستم، اطمینان از تحقق نیازها و همراهی تا تحویل راهکار." data-en="Final system review, validating requirements, and supporting the solution handover.">بررسی نهایی عملکرد سیستم، اطمینان از تحقق نیازها و همراهی تا تحویل راهکار.</p>
-      </article>
-    </div>
-  </div>
-</section>
+        <div class="about-text">
 
-<section class="experience" id="experience">
-  <div class="container">
-    <div class="section-heading">
-      <small data-fa="تجربه حرفه‌ای" data-en="PROFESSIONAL EXPERIENCE">تجربه حرفه‌ای</small>
-      <h2 data-fa="تجربه در پروژه‌های سازمانی" data-en="Organizational Project Experience">تجربه در پروژه‌های سازمانی</h2>
-    </div>
-    <div class="experience-card">
-      <h3 data-fa="داده گستران پژواک آریا" data-en="Dadeh Gostaran Pezhvak Arya">داده گستران پژواک آریا</h3>
-      <p data-fa="همکاری در تحلیل نیازمندی‌ها، طراحی فرایندها و راهکارهای نرم‌افزاری و همراهی پروژه از ارتباط با کارفرما تا تست و تحویل نهایی. تجربه همکاری در پروژه‌هایی با حوزه‌های متنوع سازمانی و خدماتی." data-en="Contributing to requirements analysis, process and software solution design, and supporting projects from client communication through testing and final delivery. Experience across diverse organizational and service domains.">همکاری در تحلیل نیازمندی‌ها، طراحی فرایندها و راهکارهای نرم‌افزاری و همراهی پروژه از ارتباط با کارفرما تا تست و تحویل نهایی. تجربه همکاری در پروژه‌هایی با حوزه‌های متنوع سازمانی و خدماتی.</p>
-      <div class="tags">
-        <span class="tag">BPMN</span>
-        <span class="tag">BPMS</span>
-        <span class="tag" data-fa="تحلیل سیستم" data-en="System Analysis">تحلیل سیستم</span>
-        <span class="tag" data-fa="طراحی فرایند" data-en="Process Design">طراحی فرایند</span>
+          <div class="section-heading">
+
+            <small data-fa="درباره من" data-en="ABOUT ME">
+              درباره من
+            </small>
+
+            <h2
+              data-fa="نگاه من به حل مسئله"
+              data-en="My Approach to Problem Solving">
+              نگاه من به حل مسئله
+            </h2>
+
+          </div>
+
+          <p
+            data-fa="در پروژه‌های نرم‌افزاری، نقطه شروع برای من شناخت دقیق مسئله و نیاز واقعی مشتری است. تلاش می‌کنم میان انتظارات کارفرما، فرایندهای سازمانی و توانمندی‌های تیم فنی ارتباطی شفاف ایجاد کنم."
+            data-en="In software projects, my starting point is understanding the real problem and the client's needs. I work to create a clear connection between client expectations, organizational processes, and the technical team's capabilities.">
+            در پروژه‌های نرم‌افزاری، نقطه شروع برای من شناخت دقیق مسئله و نیاز واقعی مشتری است. تلاش می‌کنم میان انتظارات کارفرما، فرایندهای سازمانی و توانمندی‌های تیم فنی ارتباطی شفاف ایجاد کنم.
+          </p>
+
+          <p
+            data-fa="نقش من از گفت‌وگوی اولیه و تحلیل نیازمندی‌ها آغاز می‌شود و تا طراحی فرایند، هماهنگی با تیم توسعه، تست و ارزیابی و تحویل نهایی راهکار ادامه پیدا می‌کند."
+            data-en="My role begins with initial discussions and requirements analysis, and continues through process design, development coordination, testing, evaluation, and final solution delivery.">
+            نقش من از گفت‌وگوی اولیه و تحلیل نیازمندی‌ها آغاز می‌شود و تا طراحی فرایند، هماهنگی با تیم توسعه، تست و ارزیابی و تحویل نهایی راهکار ادامه پیدا می‌کند.
+          </p>
+
+          <div
+            class="note"
+            data-fa="باور دارم یک راهکار نرم‌افزاری موفق، پیش از آنکه نوشته شود، باید درست فهمیده و طراحی شود."
+            data-en="I believe a successful software solution must first be properly understood and designed before it is built.">
+            باور دارم یک راهکار نرم‌افزاری موفق، پیش از آنکه نوشته شود، باید درست فهمیده و طراحی شود.
+          </div>
+
+        </div>
+
+        <div class="skills">
+
+          <div class="skill">
+            <span>◇</span>
+            <strong>BPMN</strong>
+            <br>
+            <small
+              data-fa="مدل‌سازی فرایندها"
+              data-en="Process Modeling">
+              مدل‌سازی فرایندها
+            </small>
+          </div>
+
+          <div class="skill">
+            <span>◎</span>
+            <strong>BPMS</strong>
+            <br>
+            <small
+              data-fa="مدیریت فرایندهای کسب‌وکار"
+              data-en="Business Process Management">
+              مدیریت فرایندهای کسب‌وکار
+            </small>
+          </div>
+
+          <div class="skill">
+            <span>⌘</span>
+            <strong
+              data-fa="تحلیل نیازمندی"
+              data-en="Requirements Analysis">
+              تحلیل نیازمندی
+            </strong>
+          </div>
+
+          <div class="skill">
+            <span>↗</span>
+            <strong
+              data-fa="طراحی راهکار"
+              data-en="Solution Design">
+              طراحی راهکار
+            </strong>
+          </div>
+
+        </div>
+
       </div>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <small
+            data-fa="حوزه‌های تخصصی"
+            data-en="WHAT I DO">
+            حوزه‌های تخصصی
+          </small>
+
+          <h2
+            data-fa="خدمات و توانمندی‌ها"
+            data-en="Services & Expertise">
+            خدمات و توانمندی‌ها
+          </h2>
+
+          <p
+            data-fa="از شناخت نیاز تا طراحی راهکار و همراهی در مسیر پیاده‌سازی."
+            data-en="From understanding needs to solution design and implementation support.">
+            از شناخت نیاز تا طراحی راهکار و همراهی در مسیر پیاده‌سازی.
+          </p>
+
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service">
+            <div class="symbol">⌕</div>
+            <h3 data-fa="تحلیل کسب‌وکار" data-en="Business Analysis">
+              تحلیل کسب‌وکار
+            </h3>
+            <p
+              data-fa="شناخت مسئله، نیازسنجی و تبدیل انتظارات مشتری به نیازمندی‌های دقیق و قابل اجرا."
+              data-en="Understanding problems, gathering requirements, and translating client expectations into actionable specifications.">
+              شناخت مسئله، نیازسنجی و تبدیل انتظارات مشتری به نیازمندی‌های دقیق و قابل اجرا.
+            </p>
+          </article>
+
+          <article class="service">
+            <div class="symbol">◇</div>
+            <h3
+              data-fa="طراحی فرایندهای سازمانی"
+              data-en="Business Process Design">
+              طراحی فرایندهای سازمانی
+            </h3>
+            <p
+              data-fa="تحلیل گردش کار و مدل‌سازی فرایندها با رویکرد BPMN و BPMS."
+              data-en="Analyzing workflows and modeling business processes using BPMN and BPMS.">
+              تحلیل گردش کار و مدل‌سازی فرایندها با رویکرد BPMN و BPMS.
+            </p>
+          </article>
+
+          <article class="service">
+            <div class="symbol">⌘</div>
+            <h3
+              data-fa="طراحی راهکار نرم‌افزاری"
+              data-en="Software Solution Design">
+              طراحی راهکار نرم‌افزاری
+            </h3>
+            <p
+              data-fa="طراحی ساختار و منطق عملکرد سیستم متناسب با نیازهای واقعی سازمان."
+              data-en="Designing system structures and functional logic based on real organizational needs.">
+              طراحی ساختار و منطق عملکرد سیستم متناسب با نیازهای واقعی سازمان.
+            </p>
+          </article>
+
+          <article class="service">
+            <div class="symbol">↔</div>
+            <h3
+              data-fa="هماهنگی تیم توسعه"
+              data-en="Development Coordination">
+              هماهنگی تیم توسعه
+            </h3>
+            <p
+              data-fa="انتقال تحلیل‌ها و طراحی‌ها به تیم فنی و پیگیری روند پیاده‌سازی."
+              data-en="Communicating analysis and designs to technical teams and coordinating implementation.">
+              انتقال تحلیل‌ها و طراحی‌ها به تیم فنی و پیگیری روند پیاده‌سازی.
+            </p>
+          </article>
+
+          <article class="service">
+            <div class="symbol">✓</div>
+            <h3
+              data-fa="تست و ارزیابی سیستم"
+              data-en="System Testing & Evaluation">
+              تست و ارزیابی سیستم
+            </h3>
+            <p
+              data-fa="بررسی خروجی نرم‌افزار و کنترل انطباق عملکرد با نیازمندی‌های تعریف‌شده."
+              data-en="Reviewing software outputs and validating them against defined requirements.">
+              بررسی خروجی نرم‌افزار و کنترل انطباق عملکرد با نیازمندی‌های تعریف‌شده.
+            </p>
+          </article>
+
+          <article class="service">
+            <div class="symbol">▤</div>
+            <h3
+              data-fa="فرایندساز و گزارش‌ساز"
+              data-en="Process & Report Builder">
+              فرایندساز و گزارش‌ساز
+            </h3>
+            <p
+              data-fa="کار با ابزارهای فرایندساز و گزارش‌ساز در بستر سیستم‌های BPMS."
+              data-en="Working with process and report builder tools within BPMS platforms.">
+              کار با ابزارهای فرایندساز و گزارش‌ساز در بستر سیستم‌های BPMS.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- WORKFLOW -->
+
+    <section class="workflow" id="process">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <small data-fa="روش همکاری" data-en="HOW I WORK">
+            روش همکاری
+          </small>
+
+          <h2 data-fa="چرخه کاری من" data-en="My Workflow">
+            چرخه کاری من
+          </h2>
+
+          <p
+            data-fa="از اولین گفت‌وگو تا آخرین مرحله تحویل، همراه پروژه هستم."
+            data-en="From the first conversation to final delivery, I stay involved throughout the project.">
+            از اولین گفت‌وگو تا آخرین مرحله تحویل، همراه پروژه هستم.
+          </p>
+
+        </div>
+
+        <div class="steps">
+
+          <article class="step">
+            <div class="number">01</div>
+            <h3
+              data-fa="ارتباط با مشتری و شناخت مسئله"
+              data-en="Client Communication & Discovery">
+              ارتباط با مشتری و شناخت مسئله
+            </h3>
+            <p
+              data-fa="شنیدن دغدغه‌ها، شناخت چالش‌ها و درک انتظارات کارفرما."
+              data-en="Listening to concerns, identifying challenges, and understanding client expectations.">
+              شنیدن دغدغه‌ها، شناخت چالش‌ها و درک انتظارات کارفرما.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="number">02</div>
+            <h3
+              data-fa="تحلیل نیازمندی‌ها"
+              data-en="Requirements Analysis">
+              تحلیل نیازمندی‌ها
+            </h3>
+            <p
+              data-fa="تبدیل خواسته‌ها و نیازهای مشتری به نیازمندی‌های دقیق و قابل اجرا."
+              data-en="Translating client needs into clear and actionable requirements.">
+              تبدیل خواسته‌ها و نیازهای مشتری به نیازمندی‌های دقیق و قابل اجرا.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="number">03</div>
+            <h3
+              data-fa="طراحی فرایند و سیستم"
+              data-en="Process & System Design">
+              طراحی فرایند و سیستم
+            </h3>
+            <p
+              data-fa="طراحی گردش کار، ساختار سامانه و منطق عملکرد با رویکرد تحلیل فرایند و BPMN."
+              data-en="Designing workflows, system structures, and functional logic using process analysis and BPMN.">
+              طراحی گردش کار، ساختار سامانه و منطق عملکرد با رویکرد تحلیل فرایند و BPMN.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="number">04</div>
+            <h3
+              data-fa="هماهنگی با تیم فنی"
+              data-en="Technical Team Coordination">
+              هماهنگی با تیم فنی
+            </h3>
+            <p
+              data-fa="انتقال دقیق تحلیل‌ها و طراحی‌ها به تیم توسعه برای پیاده‌سازی راهکار."
+              data-en="Communicating analysis and designs to the development team for implementation.">
+              انتقال دقیق تحلیل‌ها و طراحی‌ها به تیم توسعه برای پیاده‌سازی راهکار.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="number">05</div>
+            <h3
+              data-fa="تست و ارزیابی"
+              data-en="Testing & Evaluation">
+              تست و ارزیابی
+            </h3>
+            <p
+              data-fa="بررسی خروجی نرم‌افزار، کنترل انطباق با نیازمندی‌ها و پیگیری رفع مغایرت‌ها."
+              data-en="Reviewing software outputs, validating requirements, and following up on discrepancies.">
+              بررسی خروجی نرم‌افزار، کنترل انطباق با نیازمندی‌ها و پیگیری رفع مغایرت‌ها.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="number">06</div>
+            <h3
+              data-fa="تحویل نهایی به مشتری"
+              data-en="Final Delivery">
+              تحویل نهایی به مشتری
+            </h3>
+            <p
+              data-fa="بررسی نهایی عملکرد سیستم، اطمینان از تحقق نیازها و همراهی تا تحویل راهکار."
+              data-en="Final system review, validating requirements, and supporting the solution handover.">
+              بررسی نهایی عملکرد سیستم، اطمینان از تحقق نیازها و همراهی تا تحویل راهکار.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section class="experience" id="experience">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <small
+            data-fa="تجربه حرفه‌ای"
+            data-en="PROFESSIONAL EXPERIENCE">
+            تجربه حرفه‌ای
+          </small>
+
+          <h2
+            data-fa="تجربه در پروژه‌های سازمانی"
+            data-en="Organizational Project Experience">
+            تجربه در پروژه‌های سازمانی
+          </h2>
+
+        </div>
+
+        <div class="experience-card">
+
+          <h3
+            data-fa="داده گستران پژواک آریا"
+            data-en="Dadeh Gostaran Pezhvak Arya">
+            داده گستران پژواک آریا
+          </h3>
+
+          <p
+            data-fa="همکاری در تحلیل نیازمندی‌ها، طراحی فرایندها و راهکارهای نرم‌افزاری و همراهی پروژه از ارتباط با کارفرما تا تست و تحویل نهایی. تجربه همکاری در پروژه‌هایی با حوزه‌های متنوع سازمانی و خدماتی."
+            data-en="Contributing to requirements analysis, process and software solution design, and supporting projects from client communication through testing and final delivery. Experience across diverse organizational and service domains.">
+            همکاری در تحلیل نیازمندی‌ها، طراحی فرایندها و راهکارهای نرم‌افزاری و همراهی پروژه از ارتباط با کارفرما تا تست و تحویل نهایی. تجربه همکاری در پروژه‌هایی با حوزه‌های متنوع سازمانی و خدماتی.
+          </p>
+
+          <div class="tags">
+            <span class="tag">BPMN</span>
+            <span class="tag">BPMS</span>
+            <span class="tag" data-fa="تحلیل سیستم" data-en="System Analysis">
+              تحلیل سیستم
+            </span>
+            <span class="tag" data-fa="طراحی فرایند" data-en="Process Design">
+              طراحی فرایند
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <small data-fa="ارتباط و همکاری" data-en="LET'S CONNECT">
+            ارتباط و همکاری
+          </small>
+
+          <h2
+            data-fa="بیایید درباره مسئله شما صحبت کنیم."
+            data-en="Let's Talk About Your Challenge.">
+            بیایید درباره مسئله شما صحبت کنیم.
+          </h2>
+
+        </div>
+
+        <p
+          data-fa="اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم."
+          data-en="If you need process analysis, system design, or help turning organizational needs into software solutions, I would be happy to connect.">
+          اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم.
+        </p>
+
+        <div class="contact-links">
+
+          <!-- EMAIL -->
+
+          <a
+            class="contact-link"
+            href="mailto:nezami.mary@gmail.com"
+            aria-label="Email Maryam Nezami">
+
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+            </span>
+
+            <span data-fa="ایمیل" data-en="Email">ایمیل</span>
+
+          </a>
+
+          <!-- PHONE -->
+
+          <a
+            class="contact-link"
+            href="tel:+989155981930"
+            aria-label="Call Maryam Nezami">
+
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6.5 3.5h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3c0 1-1 2-2 2C10 19.5 4.5 14 4.5 5.5c0-1 1-2 2-2z"></path>
+              </svg>
+            </span>
+
+            <span data-fa="تماس تلفنی" data-en="Phone">تماس تلفنی</span>
+
+          </a>
+
+          <!-- WHATSAPP -->
+
+          <a
+            class="contact-link"
+            href="https://wa.me/989155981930"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp">
+
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 11.5a8.3 8.3 0 0 1-12.3 7.2L3 20l1.3-4.5A8.3 8.3 0 1 1 20 11.5z"></path>
+                <path d="M8.5 8.2c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2.1.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.5-1.9-1.2-1-2.1-2.3-2.5-3.4-.4-1.1 0-2 .2-2.4z"></path>
+              </svg>
+            </span>
+
+            <span data-fa="واتساپ" data-en="WhatsApp">واتساپ</span>
+
+          </a>
+
+          <!-- TELEGRAM -->
+
+          <a
+            class="contact-link"
+            href="https://t.me/nezami_Maryam"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Telegram">
+
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="filled" d="M21 4.5 18 19c-.2 1-1 1.2-1.8.7l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.4-.1-.6-.6-.3L5.8 12.6 1 11.1c-1-.3-1-1 .2-1.5L19.7 2.5c.9-.3 1.6.2 1.3 2z"></path>
+              </svg>
+            </span>
+
+            <span data-fa="تلگرام" data-en="Telegram">تلگرام</span>
+
+          </a>
+
+          <!-- LINKEDIN -->
+
+          <a
+            class="contact-link"
+            href="https://www.linkedin.com/in/maryam-nezami-b15653266/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn">
+
+            <span class="contact-icon">
+              <span class="linkedin-mark">in</span>
+            </span>
+
+            <span data-fa="لینکدین" data-en="LinkedIn">لینکدین</span>
+
+          </a>
+
+          <!-- EITAA -->
+
+          <a
+            class="contact-link"
+            href="https://eitaa.com/Nezami_Maryam"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Eitaa">
+
+            <span class="contact-icon">
+              <span class="eitaa-mark">e</span>
+            </span>
+
+            <span data-fa="ایتا" data-en="Eitaa">ایتا</span>
+
+          </a>
+
+          <!-- BALE -->
+
+          <a
+            class="contact-link"
+            href="https://ble.ir/nezami_Maryam"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Bale">
+
+            <span class="contact-icon">
+              <span class="bale-mark">ب</span>
+            </span>
+
+            <span data-fa="بله" data-en="Bale">بله</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+      © 2026 Maryam Nezami —
+      <span
+        data-fa="تمامی حقوق محفوظ است."
+        data-en="All rights reserved.">
+        تمامی حقوق محفوظ است.
+      </span>
     </div>
-  </div>
-</section>
+  </footer>
 
+  <!-- LANGUAGE SWITCHER -->
 
-<section class="contact" id="contact">
-  <div class="container">
+  <script>
+    let currentLanguage = "fa";
 
-    <div class="section-heading">
-      <small data-fa="ارتباط و همکاری" data-en="LET'S CONNECT">
-        ارتباط و همکاری
-      </small>
+    function toggleLanguage() {
 
-      <h2
-        data-fa="بیایید درباره مسئله شما صحبت کنیم."
-        data-en="Let's Talk About Your Challenge.">
-        بیایید درباره مسئله شما صحبت کنیم.
-      </h2>
-    </div>
+      currentLanguage = currentLanguage === "fa" ? "en" : "fa";
 
-    <p
-      data-fa="اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم."
-      data-en="If you need process analysis, system design, or help turning organizational needs into software solutions, I would be happy to connect.">
-      اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم.
-    </p>
+      document.documentElement.lang = currentLanguage;
 
-    <div class="contact-links">
+      document.documentElement.dir =
+        currentLanguage === "fa" ? "rtl" : "ltr";
 
-      <a class="contact-link" href="mailto:nezami.mary@gmail.com">
-        <span class="contact-icon email-icon">✉</span>
-        <span data-fa="ایمیل" data-en="Email">ایمیل</span>
-      </a>
+      document.querySelectorAll("[data-fa]").forEach(element => {
 
-      <a class="contact-link" href="tel:+989155981930">
-        <span class="contact-icon phone-icon">☎</span>
-        <span data-fa="تماس تلفنی" data-en="Phone">تماس تلفنی</span>
-      </a>
+        const value = element.getAttribute("data-" + currentLanguage);
 
-      <a class="contact-link"
-         href="https://wa.me/989155981930"
-         target="_blank" rel="noopener">
-        <span class="contact-icon whatsapp-icon">◉</span>
-        <span data-fa="واتساپ" data-en="WhatsApp">واتساپ</span>
-      </a>
+        if (value !== null) {
+          element.innerHTML = value;
+        }
 
-      <a class="contact-link"
-         href="https://t.me/nezami_Maryam"
-         target="_blank" rel="noopener">
-        <span class="contact-icon telegram-icon">➤</span>
-        <span data-fa="تلگرام" data-en="Telegram">تلگرام</span>
-      </a>
+      });
 
-      <a class="contact-link"
-         href="https://www.linkedin.com/in/maryam-nezami-b15653266/"
-         target="_blank" rel="noopener">
-        <span class="contact-icon linkedin-icon">in</span>
-        <span data-fa="لینکدین" data-en="LinkedIn">لینکدین</span>
-      </a>
+      document.getElementById("language").textContent =
+        currentLanguage === "fa" ? "EN" : "FA";
 
-      <a class="contact-link"
-         href="https://eitaa.com/Nezami_Maryam"
-         target="_blank" rel="noopener">
-        <span class="contact-icon eitaa-icon">e</span>
-        <span data-fa="ایتا" data-en="Eitaa">ایتا</span>
-      </a>
-
-      <a class="contact-link"
-         href="https://ble.ir/nezami_Maryam"
-         target="_blank" rel="noopener">
-        <span class="contact-icon bale-icon">ب</span>
-        <span data-fa="بله" data-en="Bale">بله</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container">
-    © 2026 Maryam Nezami — <span data-fa="تمامی حقوق محفوظ است." data-en="All rights reserved.">تمامی حقوق محفوظ است.</span>
-  </div>
-</footer>
-
-<script>
-let currentLanguage = "fa";
-
-function toggleLanguage() {
-  currentLanguage = currentLanguage === "fa" ? "en" : "fa";
-
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir = currentLanguage === "fa" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-fa]").forEach(element => {
-    const value = element.getAttribute("data-" + currentLanguage);
-    if (value !== null) element.innerHTML = value;
-  });
-
-  document.getElementById("language").textContent =
-    currentLanguage === "fa" ? "EN" : "FA";
-}
-</script>
+    }
+  </script>
 
 </body>
 </html>
