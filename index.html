@@ -9,12 +9,23 @@
 
 <style>
 :root {
-  --navy: #17243b;
-  --teal: #45aaa6;
-  --cream: #f8f7f3;
-  --white: #ffffff;
-  --muted: #78818d;
-  --line: #e8e8e3;
+  /* Modern Ocean Color Palette */
+  --ocean-navy: #142A3D;
+  --mist-white: #F1F4F2;
+  --sea-green: #438C83;
+  --sage-green: #A9C3BD;
+  --smoky-blue: #718596;
+
+  /* Existing website color names */
+  --navy: var(--ocean-navy);
+  --cream: var(--mist-white);
+  --teal: var(--sea-green);
+  --muted: var(--smoky-blue);
+
+  /* Additional colors */
+  --white: #FFFFFF;
+  --border-color: rgba(113, 133, 150, 0.22);
+  --soft-green: rgba(169, 195, 189, 0.22);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -461,6 +472,113 @@ footer {
 
 [dir="ltr"] .note { border-right: 0; border-left: 3px solid var(--teal); }
 [dir="ltr"] .logo { letter-spacing: 1px; }
+
+
+/* Contact Section */
+.contact {
+  background: var(--mist-white);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.contact p {
+  max-width: 680px;
+  margin: 20px auto 0;
+  color: var(--smoky-blue);
+  line-height: 2;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 40px auto 10px;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 116px;
+  min-height: 116px;
+  padding: 18px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: var(--ocean-navy);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--soft-green);
+  color: var(--sea-green);
+  font-size: 25px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.linkedin-icon {
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.eitaa-icon {
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.bale-icon {
+  font-size: 25px;
+}
+
+.telegram-icon {
+  font-size: 23px;
+  transform: rotate(-15deg);
+}
+
+.contact-link:hover {
+  transform: translateY(-6px);
+  border-color: var(--sea-green);
+  box-shadow: 0 12px 28px rgba(20, 42, 61, 0.09);
+}
+
+.contact-link:hover .contact-icon {
+  background: var(--sea-green);
+  color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+  .contact {
+    padding: 70px 0;
+  }
+
+  .contact-links {
+    gap: 12px;
+  }
+
+  .contact-link {
+    width: 100px;
+    min-height: 105px;
+    padding: 14px 8px;
+  }
+}
+
+  
 </style>
 </head>
 
@@ -634,38 +752,79 @@ footer {
   </div>
 </section>
 
+
 <section class="contact" id="contact">
   <div class="container">
+
     <div class="section-heading">
-      <small data-fa="ارتباط و همکاری" data-en="LET'S CONNECT">ارتباط و همکاری</small>
-      <h2 data-fa="بیایید درباره مسئله شما صحبت کنیم." data-en="Let's Talk About Your Challenge.">بیایید درباره مسئله شما صحبت کنیم.</h2>
+      <small data-fa="ارتباط و همکاری" data-en="LET'S CONNECT">
+        ارتباط و همکاری
+      </small>
+
+      <h2
+        data-fa="بیایید درباره مسئله شما صحبت کنیم."
+        data-en="Let's Talk About Your Challenge.">
+        بیایید درباره مسئله شما صحبت کنیم.
+      </h2>
     </div>
-    <p data-fa="اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم." data-en="If you need process analysis, system design, or help turning organizational needs into software solutions, I would be happy to connect.">اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم.</p>
 
-<div class="contact-links">
-  <a class="contact-link" href="mailto:nezami.mary@gmail.com">
-    <span class="contact-icon">✉</span>
-    <span>ایمیل</span>
-  </a>
+    <p
+      data-fa="اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم."
+      data-en="If you need process analysis, system design, or help turning organizational needs into software solutions, I would be happy to connect.">
+      اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم.
+    </p>
 
-  <a class="contact-link" href="tel:+989155981930">
-    <span class="contact-icon">☎</span>
-    <span>تماس تلفنی</span>
-  </a>
+    <div class="contact-links">
 
-  <a class="contact-link" href="https://wa.me/989155981930" target="_blank" rel="noopener">
-    <span class="contact-icon">◉</span>
-    <span>واتساپ</span>
-  </a>
+      <a class="contact-link" href="mailto:nezami.mary@gmail.com">
+        <span class="contact-icon email-icon">✉</span>
+        <span data-fa="ایمیل" data-en="Email">ایمیل</span>
+      </a>
 
-  <a class="contact-link" href="https://www.linkedin.com/in/maryam-nezami-b15653266/" target="_blank" rel="noopener">
-    <span class="contact-icon">in</span>
-    <span>لینکدین</span>
-  </a>
-</div>
+      <a class="contact-link" href="tel:+989155981930">
+        <span class="contact-icon phone-icon">☎</span>
+        <span data-fa="تماس تلفنی" data-en="Phone">تماس تلفنی</span>
+      </a>
 
+      <a class="contact-link"
+         href="https://wa.me/989155981930"
+         target="_blank" rel="noopener">
+        <span class="contact-icon whatsapp-icon">◉</span>
+        <span data-fa="واتساپ" data-en="WhatsApp">واتساپ</span>
+      </a>
+
+      <a class="contact-link"
+         href="https://t.me/nezami_Maryam"
+         target="_blank" rel="noopener">
+        <span class="contact-icon telegram-icon">➤</span>
+        <span data-fa="تلگرام" data-en="Telegram">تلگرام</span>
+      </a>
+
+      <a class="contact-link"
+         href="https://www.linkedin.com/in/maryam-nezami-b15653266/"
+         target="_blank" rel="noopener">
+        <span class="contact-icon linkedin-icon">in</span>
+        <span data-fa="لینکدین" data-en="LinkedIn">لینکدین</span>
+      </a>
+
+      <a class="contact-link"
+         href="https://eitaa.com/Nezami_Maryam"
+         target="_blank" rel="noopener">
+        <span class="contact-icon eitaa-icon">e</span>
+        <span data-fa="ایتا" data-en="Eitaa">ایتا</span>
+      </a>
+
+      <a class="contact-link"
+         href="https://ble.ir/nezami_Maryam"
+         target="_blank" rel="noopener">
+        <span class="contact-icon bale-icon">ب</span>
+        <span data-fa="بله" data-en="Bale">بله</span>
+      </a>
+
+    </div>
   </div>
 </section>
+
 </main>
 
 <footer>
