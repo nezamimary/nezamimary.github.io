@@ -124,6 +124,27 @@
       .contact-box{padding:23px}.contact-links{grid-template-columns:1fr}
       .art-caption{left:4px;bottom:-10px}
     }
+    .hero-photo {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 38vw, 430px);
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 22px;
+}
+
+@media (max-width: 1024px) {
+  .hero-photo {
+    height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-photo {
+    height: 320px;
+    object-position: center 20%;
+  }
+}
   </style>
 </head>
 <body>
