@@ -374,6 +374,60 @@ section { padding: 85px 0; }
   text-align: center;
 }
 
+  
+.contact-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 35px auto 10px;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 112px;
+  min-height: 112px;
+  padding: 18px 12px;
+  border: 1px solid rgba(31, 174, 166, 0.22);
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #e8f5f3;
+  color: #168f89;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.contact-link:hover {
+  transform: translateY(-5px);
+  border-color: #168f89;
+  box-shadow: 0 12px 25px rgba(22, 143, 137, 0.12);
+}
+
+.contact-link:hover .contact-icon {
+  background: #168f89;
+  color: #ffffff;
+}
+
+
 .contact p {
   color: var(--muted);
   margin: 15px auto 25px;
@@ -587,7 +641,29 @@ footer {
       <h2 data-fa="بیایید درباره مسئله شما صحبت کنیم." data-en="Let's Talk About Your Challenge.">بیایید درباره مسئله شما صحبت کنیم.</h2>
     </div>
     <p data-fa="اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم." data-en="If you need process analysis, system design, or help turning organizational needs into software solutions, I would be happy to connect.">اگر به تحلیل فرایندها، طراحی سیستم یا تبدیل نیازهای سازمانی به راهکارهای نرم‌افزاری نیاز دارید، خوشحال می‌شوم گفت‌وگو کنیم.</p>
-    <span class="btn primary" data-fa="راه‌های ارتباطی به‌زودی اضافه می‌شود" data-en="Contact details coming soon">راه‌های ارتباطی به‌زودی اضافه می‌شود</span>
+
+<div class="contact-links">
+  <a class="contact-link" href="mailto:nezami.mary@gmail.com">
+    <span class="contact-icon">✉</span>
+    <span>ایمیل</span>
+  </a>
+
+  <a class="contact-link" href="tel:+989155981930">
+    <span class="contact-icon">☎</span>
+    <span>تماس تلفنی</span>
+  </a>
+
+  <a class="contact-link" href="https://wa.me/989155981930" target="_blank" rel="noopener">
+    <span class="contact-icon">◉</span>
+    <span>واتساپ</span>
+  </a>
+
+  <a class="contact-link" href="https://www.linkedin.com/in/maryam-nezami-b15653266/" target="_blank" rel="noopener">
+    <span class="contact-icon">in</span>
+    <span>لینکدین</span>
+  </a>
+</div>
+
   </div>
 </section>
 </main>
