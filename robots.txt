@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nezamimary.github.io/sitemap.xml
